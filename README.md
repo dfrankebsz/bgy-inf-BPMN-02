@@ -1,4 +1,4 @@
-# BPMN-Labor · UE 3 – Schleifen und Parallelisierung
+# BPMN-Labor · UE 3 – Schleifen und Parallelisierung · V3 (WR-optimiert)
 
 ## Ziel und Aufbau
 
@@ -7,6 +7,15 @@ Ein eigenständiger, digitaler Lernkurs für Informatik am Beruflichen Gymnasium
 Die Syntaxlegende enthält **alle fünf aus UE 2 bekannten Elemente** (Start, Task, Ende, Sequenzfluss, XOR) sowie **AND-Gateway und Rückführungsschleife aus UE 3**. Pool, Lane, Nachrichtenereignisse, Nachrichtenfluss, Datenobjekt und Terminierung werden nur als Ausblick auf UE 4 erwähnt.
 
 **32 reguläre Aufgaben**, bedarfsorientiert auf die Kapitel **4 / 6 / 6 / 7 / 9** verteilt, **4 Bonusaufgaben** und **10 Testaufgaben**. AFB I/II/III unter den regulären Aufgaben: **8/16/8**.
+
+## Neu in V3 (05.12.2026)
+
+- UE 3 bleibt beim eigenen Anspruch: XOR aus UE 2 wiederholen, Schleifen und AND-Aufspaltung/-Zusammenführung korrekt modellieren. **UE 4-Inhalte werden nicht vorausgesetzt**.
+- Alle 46 regulären, Bonus- und Testaufgaben haben individuelle Hinweise. Für freie BPMN-Zeichnungen gibt es eine vierteilige Selbstkontrolle und vergrößerbare Lösungen mit PNG/Draw.io-Download.
+- WR-Transfer in jedem Kapitel; in der draw.io-Werkstatt u5-9 ein **neuer Rechnungsprüfungsfall** mit zwei XOR, einer Rückschleife und AND-Synchronisierung.
+- Angepasste Aufgaben und Muster zu Maschinen- und Materialprüfungen in u3-6 sowie zum Prüfprozess im Abschlusstest t10.
+- Vorherige UE-3-Accounts und Aufgaben-IDs bleiben erhalten; **bereits abgeschlossene, inhaltlich geänderte Aufgaben (u3-6, u5-9, t10) sollten neu geöffnet werden**.
+- Fachliche Veränderungen und Testgrenzen stehen in `UE3_V3_Qualitaetsbericht.md`.
 
 ## Bereitstellung über GitHub und Netlify
 
@@ -24,8 +33,8 @@ Die Syntaxlegende enthält **alle fünf aus UE 2 bekannten Elemente** (Start, Ta
 - Kurze Aufgaben: Multiple Choice (einfach/mehrfach), Richtig/Falsch, Reihenfolgen, Drag & Drop und Symbole in BPMN-Diagrammlücken ziehen.
 - Komplexe Aufgaben: eigenständige Diagramme in der auf den Schul-PCs installierten Anwendung **draw.io** anfertigen.
 - Wo die Aufgabe ein vorhandenes Diagramm korrigieren oder erweitern soll, gibt es direkt an der Aufgabe einen Download-Button für eine **bearbeitbare `.drawio`-Datei**.
-- Bei den eigenständigen Modellierungsaufgaben ist **absichtlich keine Vorlage** vorhanden. Die Musterlösung erscheint erst nach einer Sicherheitsabfrage.
-- Danach entscheiden die Lernenden **selbst**, ob ihr lokales Diagramm fachlich mit der Musterlösung übereinstimmt. Kein Diagramm-Upload, keine automatische Bildbewertung.
+- Bei den eigenständigen Modellierungsaufgaben ist **absichtlich keine Vorlage** vorhanden. Die Musterlösung erscheint erst nach einer Sicherheitsabfrage. Aufgabenspezifische Hinweise sind zuvor freiwillig aufklappbar.
+- Danach prüfen die Lernenden **selbst** vier Qualitätsmerkmale und entscheiden, ob ihr lokales Diagramm fachlich mit der Musterlösung übereinstimmt. Kein Diagramm-Upload, keine automatische Bildbewertung. Die Häkchen bestätigen eine **Selbsteinschätzung**, nicht eine technische Prüfung des Diagramms.
 - Das PDF-Lernportfolio umfasst bereits bearbeitete Aufgaben und schriftliche Notizen bzw. Selbstbewertungen; die lokalen `.drawio`-Dateien bleiben auf den Rechnern der Lernenden.
 
 ## Accounts und Datenschutz

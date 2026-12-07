@@ -1,7 +1,7 @@
 /* BPMN-Labor UE 3 – Prozesslogik: Wiederholung und Parallelisierung. */
-export const COURSE_VERSION='2026-11-24-ue3-v1';
+export const COURSE_VERSION='2026-12-05-ue3-v3-wr';
 export const COURSE_TITLE='BPMN-Labor · UE 3 · Schleifen und parallele Abläufe';
-export const STORY='CampusPrint fertigt Abschluss-Hoodies für einen Schuljahrgang. Beim Prüfen des Motivs entstehen Korrekturschleifen; nach der Freigabe können Druckdatei und Material parallel vorbereitet werden. Sie helfen dem Team, die Abläufe eindeutig zu modellieren. CampusPrint ist ein didaktisch konstruiertes Beispielunternehmen.';
+export const STORY='CampusPrint bedruckt Hoodies für Schulklassen und Vereine. Bei Bestellungen, Rechnungsprüfungen und Qualitätsproblemen werden oft mehrere Abteilungen tätig. Sie lernen, wann Arbeitsschritte wiederholt oder parallel durchgeführt werden. In Wirtschaftslehre/Recht wenden Sie dieses Wissen später auf die Abläufe von Einkauf, Vertrieb, Personal, Buchhaltung sowie Produktion und Qualität an.';
 export const CHAPTERS=[
 {id:'start',icon:'🎯',short:'Neue Herausforderungen',title:'1 · Wenn Arbeitsabläufe komplizierter werden',lead:'Erkennen Sie, wann ein Prozess eine Wiederholung oder eine parallele Bearbeitung benötigt.',visual:'intro',videos:[[199,227,'Rückblick: Das exklusive XOR-Gateway wählt genau einen Weg.']],cards:[
 {title:'Das Problem: zweimal ganz anders',icon:'🧩',body:'Ein Geschäftsprozess besteht nicht immer aus einer geraden Abfolge. Manchmal muss ein Schritt <strong>wiederholt</strong> werden. Manchmal können mehrere Schritte <strong>parallel</strong> stattfinden.',example:'Ein Motiv wird bis zur Freigabe überarbeitet. Druckdatei und Hoodies können anschließend unabhängig vorbereitet werden.'},
@@ -91,6 +91,121 @@ export const TEST=[
 {id:'t10',chapter:'test',afb:3,type:'text',prompt:'Modellierungsaufgabe: Erstellen Sie ein BPMN-Diagramm aus dem folgenden Text. Bei einem Schulveranstaltungsprojekt wird zunächst ein Entwurf geprüft. Fehlerhafte Entwürfe werden überarbeitet und erneut geprüft. Ist der Entwurf korrekt, werden Werbematerial und Raumplanung parallel vorbereitet. Erst nach Abschluss beider Aufgaben wird die Veranstaltung freigegeben. Modellieren Sie den gesamten Prozess selbstständig in draw.io.',drawio:true,solutionDiagram:'assets/diagramme/loesung-test.svg',solution:'Start „Entwurf vorhanden“ → Task „Entwurf prüfen“ → XOR „korrekt?“; Nein → Task „Entwurf überarbeiten“ → Sequenzfluss zurück zur Prüfung; Ja → AND-Split → Task „Werbematerial vorbereiten“ und Task „Raumplanung erstellen“ → AND-Join → Task „Veranstaltung freigeben“ → Ende „Veranstaltung freigegeben“. Entscheidend ist, dass das Modell aus dem Text und ohne vorgezeichnete Vorlage entsteht.'}
 ];
 export const ALL_TASKS=[...TASKS,...TEST];
+// V3 (WR-Abgleich): Korrekturen und Varianz – Aufgaben-IDs bleiben stabil.
+function revise(id, patch){const t=ALL_TASKS.find(t=>t.id===id);if(!t)throw new Error('Unbekannte Aufgabe: '+id);Object.assign(t,patch);}
+revise('u1-1',{options:[
+ 'Es aktiviert alle ausgehenden Zweige und wartet später auf deren Abschluss.',
+ 'Es aktiviert bei einer Entscheidung genau einen der möglichen Wege.',
+ 'Es führt zwei parallele Zweige zusammen, sobald einer beendet ist.',
+ 'Es führt nach jeder Bedingung zu allen beschrifteten Alternativen.' ]});
+revise('u1-3',{options:[
+ 'Welche Tätigkeiten ausgeführt werden',
+ 'Unter welchen Bedingungen ein Weg gewählt wird',
+ 'Welche Arbeitsschritte wiederholt werden',
+ 'Welche Arbeiten unabhängig voneinander möglich sind',
+ 'Ob der Ablauf möglichst wenige BPMN-Symbole enthält' ]});
+revise('u2-1',{options:[
+ 'Eine erneute Ausführung eines Abschnitts, wenn eine Prüfbedingung dies verlangt.',
+ 'Einen parallelen zweiten Weg, der unabhängig vom Prüfergebnis durchlaufen wird.',
+ 'Eine zweite unabhängige Aufgabe, die vor der ersten fertig werden muss.',
+ 'Eine exklusive Alternative, deren nicht gewählter Weg später automatisch startet.' ]});
+revise('u3-1',{options:[
+ 'Es wählt nach einer Prüfung genau eine von mehreren Alternativen.',
+ 'Es aktiviert alle ausgehenden Zweige für parallele Arbeiten.',
+ 'Es wartet beim Aufspalten darauf, dass einer von zwei Zweigen fertig ist.',
+ 'Es startet die erste Aufgabe und die zweite nur bei Verzögerung.' ]});
+revise('u4-2',{options:[
+ 'Der zweite Zweig wird vom AND-Join automatisch gestartet.',
+ 'Beide Alternativen müssen trotz XOR immer nacheinander durchlaufen werden.',
+ 'Der Ablauf kann blockieren, weil das AND-Join auf einen inaktiven Zweig wartet.',
+ 'Das AND-Join ersetzt die XOR-Entscheidung durch eine neue Bedingung.' ]});
+revise('u4-3',{prompt:'Ordnen Sie jeder Stelle des kombinierten BPMN-Symbolgerüsts den passenden Symboltyp zu. Eine Symbolart kann mehrfach vorkommen.'});
+revise('u5-1',{options:[
+ 'Mit der Auswahl eines Gateways beginnen und danach die übrigen Schritte zuordnen.',
+ 'Die Tätigkeiten zuerst in beliebiger Reihenfolge zeichnen und später umstellen.',
+ 'Start, Tätigkeiten, Bedingungen, Wiederholungen und Parallelität im Text markieren.',
+ 'Zuerst die längste Prozessvariante zeichnen und daraus die Alternativen ableiten.' ]});
+revise('u5-3',{options:[
+ '„Die Qualitätsprüfung findet vor der Freigabe statt.“',
+ '„Nach jeder Korrektur wird die Qualitätsprüfung erneut durchgeführt.“',
+ '„Nach beiden Prüfungen kann die Produktion beginnen.“',
+ '„Bei einer Ablehnung informiert der Vertrieb den Kunden.“' ]});
+revise('t3',{options:[
+ 'Zu einem Endereignis, von dem aus der Prozess wieder von vorne beginnt.',
+ 'Zu einem vorherigen Prüfschritt, der nochmals ausgeführt werden soll.',
+ 'Zu einem AND-Join, das alle parallelen Wege ohne Prüfung beendet.',
+ 'Zu einem anderen Prozessweg, ohne dass derselbe Schritt wiederholt wird.' ]});
+revise('u3-6',{
+ prompt:'DRAW.IO – Parallelität bei CampusPrint: Ein Druckauftrag ist freigegeben. Jetzt prüft die Produktion, ob die Druckmaschine einsatzbereit ist. Gleichzeitig kontrolliert der Einkauf, ob ausreichend Hoodie-Rohlinge bereitliegen. Beide Prüfungen sind unabhängig voneinander. Erst wenn beide abgeschlossen sind, wird ein Probedruck hergestellt. Danach endet dieser Teilprozess. Modellieren Sie diesen Ablauf selbstständig in BPMN.',
+ solution:'Start „Druckauftrag freigegeben“ → AND-Split → Tasks „Druckmaschine prüfen“ (Produktion) und „Hoodie-Bestand prüfen“ (Einkauf) → AND-Join → Task „Probedruck herstellen“ → Ende „Probedruck hergestellt“. Beide Kontrollen sind vor dem Probedruck erforderlich. Abteilungsnamen sind hier Textinformation; Pools und Lanes kommen erst in UE 4 hinzu.'
+});
+revise('u5-9',{
+ prompt:'WR-TRANSFER · DRAW.IO – Rechnungsprüfung bei CampusPrint: Eine Lieferantenrechnung geht ein. Die Buchhaltung prüft zuerst, ob Rechnungsnummer, Bestellnummer und Lieferdaten vollständig sind. Fehlt etwas, fordert sie die Angaben an und prüft die ergänzte Rechnung erneut. Sind die Angaben vollständig, prüfen der Einkauf die gelieferte Ware und die Buchhaltung die Rechnungssumme unabhängig voneinander. Erst wenn beide Prüfungen abgeschlossen sind, wird entschieden: Stimmen Lieferung und Rechnungsbetrag mit den Vereinbarungen überein, wird die Rechnung zur Zahlung freigegeben. Andernfalls wird sie bis zur Klärung gesperrt. Modellieren Sie alle möglichen Prozesswege ohne vorgezeichnete Vorlage. Sie benötigen 2 XOR-Entscheidungen, 1 Rückschleife sowie eine AND-Aufspaltung mit AND-Zusammenführung.',
+ solution:'Start „Lieferantenrechnung eingegangen“ → Task „Rechnungsangaben prüfen“ → XOR „Angaben vollständig?“; Nein → Task „Fehlende Angaben anfordern“ → zurück zu „Rechnungsangaben prüfen“; Ja → AND-Split → Tasks „Lieferung sachlich prüfen“ (Einkauf) und „Rechnungsbetrag rechnerisch prüfen“ (Buchhaltung) → AND-Join → XOR „Beide Prüfungen erfolgreich?“; Ja → Task „Rechnung zur Zahlung freigeben“ → Ende „Freigabe erteilt“; Nein → Task „Rechnung zur Klärung sperren“ → Ende „Rechnung gesperrt“. Der AND-Join liegt vor der zweiten Entscheidung. Auch bei einer Sperre muss der Prozess einen verständlichen Endzustand haben.',
+ solutionDiagram:'assets/diagramme/loesung-rechnungspruefung.svg'
+});
+revise('t10',{
+ prompt:'DRAW.IO – Modellierungsaufgabe aus WR: CampusPrint produziert Hoodies für ein Schulturnier. Vorab wird die Druckdatei geprüft. Ist sie fehlerhaft, wird sie korrigiert und erneut geprüft. Bei freigegebener Datei prüfen die Mitarbeitenden den Lagerbestand und die Einsatzbereitschaft der Maschine unabhängig voneinander. Erst wenn beide Prüfungen abgeschlossen sind, fertigt die Produktion einen Probedruck an. Modellieren Sie den vollständigen Ablauf selbstständig in draw.io.',
+ solution:'Start „Druckauftrag eingegangen“ → Task „Druckdatei prüfen“ → XOR „fehlerfrei?“; Nein → Task „Datei korrigieren“ → Rückführung zur Prüfung; Ja → AND-Split → Tasks „Hoodie-Bestand prüfen“ und „Druckmaschine prüfen“ → AND-Join → Task „Probedruck anfertigen“ → Ende „Probedruck erstellt“. Der Probedruck darf erst beginnen, wenn beide unabhängigen Prüfungen abgeschlossen sind.'
+});
+const WR_BRIDGES={
+ start:'WR-Anschluss: Im CampusPrint-Lernspiel bearbeiten Sie später einen Geschäftsprozess je Abteilung. Unterscheiden Sie schon hier, was zwingend nacheinander passieren muss, was mehrfach geprüft wird und was gleichzeitig möglich ist. In UE 3 modellieren wir noch ohne Pools und Lanes.',
+ loop:'WR-Anschluss: Der Einkauf muss nach einer neuen Lieferzusage den Termin erneut prüfen; die Qualitätsabteilung kontrolliert einen korrigierten Probedruck erneut. Eine Rückschleife zeigt beide Situationen verständlich.',
+ parallel:'WR-Anschluss: Für einen Hoodie-Auftrag können Materialbestand (Einkauf) und Maschinenbereitschaft (Produktion) unabhängig kontrolliert werden. Erst danach kann die Produktion starten. Diese AND-Synchronisierung wird später auch bei der Prozessverbesserung gebraucht.',
+ mix:'WR-Anschluss: Unterscheiden Sie "entweder oder" (XOR) von "beide Prüfungen nötig" (AND). Ein falscher AND-Join nach einer XOR-Alternative kann den Ablauf blockieren. In WR bewerten Sie später bestehende Prozesse und suchen solche Schwachstellen.',
+ werkstatt:'Vorbereitung auf WR: Sie bearbeiten in CampusPrint einen Beginner- und einen Advanced-Prozess, lesen das Prozessprotokoll und zeichnen selbst ein BPMN-Modell. Prüfen Sie fachlich jeden Weg, jede Rückführung und jede AND-Synchronisierung. Kommunikation zwischen getrennten Pools lernen Sie erst in UE 4.'
+};
+for(const ch of CHAPTERS)ch.wrBridge=WR_BRIDGES[ch.id];
+export const TASK_HINTS={
+ 'u1-1':'Denken Sie an die Bedeutung von "exklusiv": Wie viele Alternativen können bei einer einzelnen XOR-Entscheidung wirklich aktiv sein?',
+ 'u1-2':'Fragen Sie: Muss eine Tätigkeit nach einer Korrektur erneut stattfinden oder können zwei unabhängige Arbeiten gleichzeitig beginnen?',
+ 'u1-3':'Markieren Sie in einer kurzen Prozessbeschreibung Verben, Bedingungen und Hinweise auf Zeit oder Wiederholung. Welche Angaben bestimmen tatsächlich die Ausführung?',
+ 'u1-4':'Das Motiv kann erneut geprüft werden; der Einkauf hat einen anderen Arbeitsauftrag. Überlegen Sie, welche Voraussetzungen vor dem Produktionsstart erfüllt sein müssen.',
+ 'u2-1':'Eine Rückschleife ist ein gerichteter Sequenzfluss. Prüfen Sie, wohin er zurückzeigt und warum.',
+ 'u2-2':'Hier wird ein bestimmter Durchlauf beschrieben, nicht jede denkbare Variante. Die zweite Prüfung findet erst nach der Korrektur statt.',
+ 'u2-3':'Ordnen Sie zuerst Start und Ende ein. Bei der Frage "geeignet?" steht eine Entscheidung; bei "überarbeiten" eine Tätigkeit.',
+ 'u2-4':'Unterscheiden Sie die Bedingung von der Aktion und vom Pfeil, der die Wiederholung möglich macht.',
+ 'u2-5':'Suchen Sie nach einem Weg, über den die Prüfung später erfolgreich beendet werden kann. Was muss am XOR-Gateway erkennbar sein?',
+ 'u2-6':'Zeichnen Sie zuerst den normalen Erfolgsweg und ergänzen Sie anschließend den Fehlerweg mit erneuter Prüfung. Fachbegriff: Rückführungsfluss.',
+ 'u3-1':'Beim parallelen Arbeiten ist nicht nur ein Ergebnis erforderlich. Überlegen Sie, wie viele Aufgaben der Split aktiviert.',
+ 'u3-2':'Bei AND beginnen mehrere Zweige und werden später gemeinsam fortgesetzt. Eine Task ist keine Raute.',
+ 'u3-3':'Eine Synchronisierung ist wie ein Treffpunkt: Darf die gemeinsame Folgeaufgabe beginnen, solange eine nötige Prüfung noch fehlt?',
+ 'u3-4':'Beachten Sie das Wort "konkreter Durchlauf": Beide Zweige starten gemeinsam, aber in diesem Beispiel wird ein Ergebnis zuerst fertig.',
+ 'u3-5':'"Split" bedeutet aufteilen, "Join" bedeutet zusammenführen. Entscheidend ist, ob ein oder alle Wege aktiv sind.',
+ 'u3-6':'Zwei unabhängige Kontrollen sollen vor einem gemeinsamen Probedruck abgeschlossen sein. Fachbegriff: AND-Synchronisierung.',
+ 'u4-1':'Das innere Zeichen der Raute bestimmt die Wirkung. Gleiches Grundsymbol bedeutet nicht die gleiche Prozesslogik.',
+ 'u4-2':'Prüfen Sie, ob beide Eingänge eines AND-Join jemals aktiv werden können, wenn das vorherige XOR nur einen Zweig startet.',
+ 'u4-3':'Identifizieren Sie Ereignis, Tätigkeit und beide Gateway-Arten anhand der Funktion im Ablauf. Ein Symboltyp kann mehrfach vorkommen.',
+ 'u4-4':'Wählen Sie XOR bei exklusiven Alternativen und AND, wenn beide Aufgaben tatsächlich nötig sind.',
+ 'u4-5':'Stellen Sie sich für jeden Zweig eine Marke vor: Welche Marke muss an einer Zusammenführung ankommen?',
+ 'u4-6':'Zeichnen Sie zwei Wege hinter einem XOR. Kann ein AND-Join anschließend wirklich von beiden Wegen eine Marke erhalten?',
+ 'u4-7':'Planen Sie zunächst den Rückweg nach einer abgelehnten Prüfung. Die beiden späteren Vorbereitungen müssen vor der Freigabe abgeschlossen sein.',
+ 'u5-1':'Zerlegen Sie einen längeren Text in Anfang, Verben/Tätigkeiten, Bedingungen und Endzustände, bevor Sie Symbole zeichnen.',
+ 'u5-2':'Prüfen Sie die Funktion eines AND-Joins: Was geschieht, wenn eine der parallelen Arbeiten noch läuft?',
+ 'u5-3':'Ein Hinweis auf erneute Durchführung nach einer Korrektur ist wichtiger als ein einmaliger Prüf- oder Freigabeschritt.',
+ 'u5-4':'Ein AND-Split und ein AND-Join gehören bei zwei erforderlichen unabhängigen Prüfungen zusammen.',
+ 'u5-5':'Prüfen Sie getrennt: Sind alle Tätigkeiten vorhanden, sind die Bedingungen verständlich, und kann der Ablauf korrekt fortgesetzt werden?',
+ 'u5-6':'Schauen Sie in der Vorlage zuerst auf die Gateways am Beginn und am Ende der beiden Vorbereitungstätigkeiten.',
+ 'u5-7':'Beginnen Sie mit dem bereits vorhandenen Prüfweg. Ergänzen Sie den Rückweg und erst nach erfolgreicher Prüfung den parallelen Abschnitt.',
+ 'u5-8':'Arbeiten Sie in vier Abschnitten: Start und Prüfung, mögliche Korrektur, unabhängige Vorbereitungen, gemeinsamer Produktionsstart.',
+ 'u5-9':'Überlegen Sie, an welcher Stelle fehlende Rechnungsangaben erneut geprüft werden. Die anschließenden Sach- und Rechenprüfungen sind zwei unabhängige Tätigkeiten.',
+ 'b1':'Gehen Sie den Nein-Zweig einmal gedanklich bis zur nächsten Prüfung durch und bestimmen Sie dann die Symboltypen.',
+ 'b2':'Bei drei unabhängigen Arbeiten brauchen Sie vor dem gemeinsamen Folgeschritt drei Ergebnisse. Was bedeutet das für den Join?',
+ 'b3':'Stellen Sie sich vor, nur einer der beiden XOR-Zweige ist aktiv. Welche Eingänge würde ein nachfolgendes AND erwarten?',
+ 'b4':'Trennen Sie den Nachforderungsweg von den beiden unabhängig möglichen Prüfungen nach vollständigem Eingang.',
+ 't1':'Das Symbolzeichen ist entscheidend: Welches Zeichen unterscheidet Parallelität von exklusiver Auswahl?',
+ 't2':'Der Begriff "exklusiv" beschreibt die Zahl der gleichzeitig aktiven Alternativen.',
+ 't3':'Fragen Sie, welche Tätigkeit nach der Korrektur nochmals erfolgen soll.',
+ 't4':'Erkennen Sie Signalwörter: erneut, unabhängig, entweder.',
+ 't5':'Suchen Sie zuerst die beiden Stellen, an denen die Zweige gemeinsam beginnen und wieder zusammenlaufen.',
+ 't6':'Prüfen Sie jeden Satz auf seine Auswirkung für einen konkreten Weg durch das Modell.',
+ 't7':'Fragen Sie bei jeder Bezeichnung: Wie viele Zweige sind aktiv und wird später auf andere gewartet?',
+ 't8':'Annahme und Ablehnung schließen sich aus. Welches Gateway stellt genau diese Entscheidung dar?',
+ 't9':'Folgen Sie dem Nein-Weg im Modell: Welche Prüfung muss vor einer Freigabe erneut stattfinden?',
+ 't10':'Teilen Sie Ihren Text in einen Prüf- und Korrekturteil sowie die beiden unabhängigen Vorbereitungen. Zeichnen Sie das erst danach.'
+};
+for(const t of ALL_TASKS){t.hint=TASK_HINTS[t.id]||'Markieren Sie die wichtigen Bedingungen und überlegen Sie, welche BPMN-Elemente den Ablauf korrekt darstellen.';}
+
 export const SHOP=[
 {id:'astronaut',kind:'avatar',name:'Weltraum-Avatar',icon:'🧑‍🚀',price:90},{id:'coder',kind:'avatar',name:'Programmier-Avatar',icon:'🧑‍💻',price:120},{id:'detective',kind:'avatar',name:'Prozessdetektiv',icon:'🕵️',price:160},{id:'ninja',kind:'avatar',name:'Prozess-Ninja',icon:'🥷',price:240},
 {id:'bot',kind:'pet',name:'Mini-Roboter',icon:'🤖',price:70},{id:'cat',kind:'pet',name:'Campus-Katze',icon:'🐈',price:100},{id:'dog',kind:'pet',name:'Team-Hund',icon:'🐕',price:120},{id:'dragon',kind:'pet',name:'Gateway-Drache',icon:'🐉',price:200},
