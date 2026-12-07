@@ -37,6 +37,36 @@ def mkcombined(name,start='Bestellung eingegangen', check='Druckdatei prüfen',c
  edges=[('s','c','',None),('c','x','',None),('x','r','Nein',[(409,347)]),('r','c','Zurück zur Prüfung',[(440,516),(244,516)]),('x','split','Ja',None),('split','t1','',[(670,148)]),('split','t2','',[(670,371)]),('t1','join','',[(949,148)]),('t2','join','',[(949,371)]),('join','act','',None),('act','end','',None)]
  return (1560,575,nodes,edges)
 
+def mkaccounting(name):
+ """WR-Transferfall mit zwei XOR, einer Rückschleife und genau einem AND-Split/Join."""
+ nodes=[
+ ('s','start','Lieferantenrechnung eingegangen',28,235,54,54),
+ ('c','task','Rechnungsangaben prüfen',157,226,180,76),
+ ('x','xor','Angaben vollständig?',403,233,65,65),
+ ('r','task','Angaben nachfordern',395,430,185,76),
+ ('split','and','',595,232,65,65),
+ ('t1','task','Lieferung sachlich prüfen',756,112,178,78),
+ ('t2','task','Rechnungsbetrag rechnerisch prüfen',756,355,178,78),
+ ('join','and','',1066,232,65,65),
+ ('x2','xor','Beide Prüfungen erfolgreich?',1204,233,65,65),
+ ('ok','task','Rechnung zur Zahlung freigeben',1393,111,190,78),
+ ('good','end','Freigabe erteilt',1710,127,54,54),
+ ('bad','task','Rechnung zur Klärung sperren',1393,356,190,78),
+ ('stop','end','Rechnung gesperrt',1710,373,54,54)]
+ edges=[
+ ('s','c','',None),('c','x','',None),
+ ('x','r','Nein',[(437,348)]),('r','c','Erneut prüfen',[(471,558),(238,558)]),
+ ('x','split','Ja',None),
+ ('split','t1','',[(696,151)]),('split','t2','',[(696,395)]),
+ ('t1','join','',[(1005,151)]),('t2','join','',[(1005,395)]),
+ ('join','x2','',None),
+ ('x2','ok','Ja',[(1312,150)]),('ok','good','',None),
+ ('x2','bad','Nein',[(1312,398)]),('bad','stop','',None)]
+ # Leave a readable margin for the long start-event label without widening the diagram.
+ nodes=[(key,typ,txt,x+76,y,w,h) for key,typ,txt,x,y,w,h in nodes]
+ edges=[(src,dst,label,[(x+76,y) for x,y in points] if points else None) for src,dst,label,points in edges]
+ return (1900,610,nodes,edges)
+
 def draw_xml(name,spec):
  width,height,nodes,edges=spec
  mx=ET.Element('mxfile',host='app.diagrams.net',modified='2026-11-24T09:00:00.000Z',agent='BPMN-Labor UE3',version='24.7.17',type='device')
@@ -78,8 +108,10 @@ def svg(name,spec):
   parts.append(f'<path d="{path}" fill="none" stroke="#314668" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>')
   if label:
    xx,yy=(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2
-   if label.startswith('Zurück'):xx,yy=way[0][0]-85,way[0][1]-8
-   parts.append(f'<text x="{xx:.0f}" y="{yy-10:.0f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#315C88">{html.escape(label)}</text>')
+   if label.startswith(('Zurück','Erneut')):xx,yy=way[0][0]-85,way[0][1]-8
+   elif label=='Nein' and by[a][1]=='xor':xx,yy=by[a][3]+by[a][5]+67,by[a][4]+by[a][6]+83
+   elif label=='Ja' and by[a][1]=='xor' and way:xx,yy=by[a][3]+by[a][5]+67,by[a][4]-14
+   parts.append(f'<text x="{xx:.0f}" y="{yy-10:.0f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#234971" paint-order="stroke" stroke="#F8FAFF" stroke-width="5" stroke-linejoin="round">{html.escape(label)}</text>')
  # nodes
  for id,typ,txt,x,y,w,h in nodes:
   cx,cy=x+w/2,y+h/2
@@ -90,16 +122,16 @@ def svg(name,spec):
    parts.append(f'<path d="M {cx} {y+3} L {x+w-3} {cy} L {cx} {y+h-3} L {x+3} {cy} Z" fill="{COLORS[typ]}" stroke="{("#916B1C" if typ=="xor" else "#287A58")}" stroke-width="2.5"/>')
    parts.append(f'<text x="{cx}" y="{cy+11}" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#30405F">{"X" if typ=="xor" else "+"}</text>')
   if typ=='task':
-   lines=textlines(txt,19)
-   for i,ln in enumerate(lines):parts.append(f'<text x="{cx}" y="{cy+(i-(len(lines)-1)/2)*18+5:.0f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#253653">{html.escape(ln)}</text>')
+   lines=textlines(txt,18)
+   for i,ln in enumerate(lines):parts.append(f'<text x="{cx}" y="{cy+(i-(len(lines)-1)/2)*18+5:.0f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#253653">{html.escape(ln)}</text>')
   elif txt:
    lines=textlines(txt,26)
-   for i,ln in enumerate(lines):parts.append(f'<text x="{cx}" y="{y+h+23+i*16}" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#394B68">{html.escape(ln)}</text>')
+   for i,ln in enumerate(lines):parts.append(f'<text x="{cx}" y="{(y-28-(len(lines)-1-i)*17) if typ=="xor" else (y+h+23+i*16)}" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#394B68">{html.escape(ln)}</text>')
  parts.append('</svg>');return '\n'.join(parts)
 
 DGRAMS={
  'loesung-schleife':mkloop('loesung-schleife'),
- 'loesung-parallel':mkparallel('loesung-parallel',start='Messeauftritt freigegeben',t1='Folien erstellen',t2='Infomaterial bestellen',action='Stand vorbereiten',end='Stand vorbereitet'),
+ 'loesung-parallel':mkparallel('loesung-parallel',start='Druckauftrag freigegeben',t1='Druckmaschine prüfen',t2='Hoodie-Bestand prüfen',action='Probedruck herstellen',end='Probedruck hergestellt'),
  'loesung-kombi':mkcombined('loesung-kombi',start='Entwurf vorhanden',check='Entwurf prüfen',cond='geeignet?',repair='Entwurf überarbeiten',task1='Einladung vorbereiten',task2='Raumplanung erstellen',action='Veranstaltung freigeben',end='Veranstaltung freigegeben'),
  'aufgabe-fehler-ue3':mkparallel('aufgabe-fehler-ue3',bad=True),
  'loesung-fehler-ue3':mkparallel('loesung-fehler-ue3'),
@@ -108,13 +140,14 @@ DGRAMS={
  'loesung-lk-campus':mkcombined('loesung-lk-campus',start='Sammelbestellung eingegangen',check='Druckdatei prüfen',cond='druckbar?',repair='Druckdatei überarbeiten',task1='Druckdaten vorbereiten',task2='Hoodies zusammenstellen',action='Druck starten',end='Druck gestartet'),
  'loesung-lk-trikot':mkcombined('loesung-lk-trikot',start='Trikotauftrag eingegangen',check='Entwurf prüfen',cond='fehlerfrei?',repair='Entwurf überarbeiten',task1='Größenliste überprüfen',task2='Druckmaterial bereitstellen',action='Produktion starten',end='Produktion gestartet'),
  'loesung-bonus-retoure':mkcombined('loesung-bonus-retoure',start='Retoure eingegangen',check='Angaben prüfen',cond='vollständig?',repair='Angaben nachfordern',task1='Ware prüfen',task2='Erstattung vorbereiten',action='Rückzahlung freigeben',end='Rückzahlung freigegeben'),
- 'loesung-test':mkcombined('loesung-test',start='Entwurf vorhanden',check='Entwurf prüfen',cond='korrekt?',repair='Entwurf überarbeiten',task1='Werbematerial vorbereiten',task2='Raumplanung erstellen',action='Veranstaltung freigeben',end='Veranstaltung freigegeben')
+ 'loesung-test':mkcombined('loesung-test',start='Druckauftrag eingegangen',check='Druckdatei prüfen',cond='fehlerfrei?',repair='Datei korrigieren',task1='Hoodie-Bestand prüfen',task2='Druckmaschine prüfen',action='Probedruck anfertigen',end='Probedruck erstellt'),
+ 'loesung-rechnungspruefung':mkaccounting('loesung-rechnungspruefung')
 }
 for name,spec in DGRAMS.items():
  (D/f'{name}.svg').write_text(svg(name,spec),encoding='utf-8')
  (D/f'{name}.drawio').write_text(draw_xml(name,spec),encoding='utf-8')
 try:
  import cairosvg
- for p in D.glob('*.svg'):cairosvg.svg2png(url=str(p),write_to=str(p.with_suffix('.png')),output_width=1400)
+ for p in D.glob('*.svg'):cairosvg.svg2png(url=str(p),write_to=str(p.with_suffix('.png')),output_width=2300)
 except ImportError:print('cairosvg nicht vorhanden: PNG optional')
 print('Diagramme:',len(DGRAMS),'Dateien',len(list(D.iterdir())))

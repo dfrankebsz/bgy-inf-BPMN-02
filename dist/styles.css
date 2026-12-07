@@ -45,3 +45,22 @@
 .loop-sim-number{font-size:30px;font-weight:850;color:#5352b8;min-width:130px}.loop-sim-number small{font-size:12px;display:block;color:#647089}.loop-sim-grid ol{margin:0;padding-left:24px}.loop-sim-grid li{padding:3px 0;font-size:13px}
 .parallel-progress{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.parallel-progress button{border:1px solid #d8e3f8;background:#fff;border-radius:10px;color:#344364;padding:10px 12px;font-size:13px;font-weight:750}.parallel-progress button.finished{background:#e4fbef;color:#15745a;border-color:#91dec1}.and-demo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-radius:12px;border:1px solid #d9e2f1;padding:14px}.and-branches{display:grid;gap:9px;min-width:240px}.and-branches span{background:#fff5ea;border:1px solid #e9d3b2;border-radius:9px;padding:12px;font-size:13px}.and-branches span.finished{background:#e4faef;border-color:#99dabe}.compare-display{display:flex;align-items:center;gap:15px;background:#f7f9ff;border-radius:13px;padding:17px;min-height:95px}.compare-display p{margin:0;font-size:14px}.loop-arrow{font-size:60px;color:#4b67b9}
 @media(max-width:700px){.diagram-split{grid-template-columns:1fr}.loop-sim-grid{align-items:flex-start}.and-demo{gap:6px}}
+
+/* UE 3 V3: gut lesbare Hilfe, formale Selbstkontrolle und WR-Transfer */
+.task-hint{margin:12px 0 16px;padding:12px 15px;border:1px solid #cbd9ee;border-radius:12px;background:#f3f7ff;color:#253b59}
+.task-hint summary{cursor:pointer;font-size:15px;font-weight:750;color:#234e78;list-style-position:inside;min-height:32px;display:list-item;padding:4px 2px}
+.task-hint summary:focus-visible{outline:3px solid #59bcae;outline-offset:3px}
+.task-hint p{font-size:14px;line-height:1.55;margin:9px 0 5px}
+.wr-bridge{margin:20px 0 6px;padding:18px 20px;background:#ebf6f7;border:1px solid #bddbe1;border-left:5px solid #277f91;border-radius:13px}
+.wr-bridge h3{margin:0 0 8px;font-size:17px;color:#1b5360}
+.wr-bridge p{margin:0;font-size:14px;line-height:1.65;color:#214b55}
+.model-check{margin:14px 0;padding:14px 17px;border:2px solid #bed3e9;border-radius:12px;background:#f8fbff}
+.model-check legend{font-weight:760;font-size:15px;color:#25496c;padding:0 7px}
+.model-check label{display:flex;align-items:flex-start;gap:12px;margin:9px 0;line-height:1.4;font-size:14px;cursor:pointer}
+.model-check input{width:20px;height:20px;flex-shrink:0;margin:0;accent-color:#287e77}
+.diagram-downloads{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0 2px}
+.diagram-downloads a{font-size:13px;display:inline-flex;align-items:center;min-height:38px;padding:8px 10px;border:1px solid #c6d6ee;border-radius:8px;color:#274f7b;background:#f5f8ff;text-decoration:none}
+.diagram-downloads a:hover{background:#e8f0fd}
+.symbol-slot select{min-height:42px;font-size:14px}
+.task-actions .btn{min-height:42px}
+@media (max-width:620px){.symbol-choice{min-width:94px}.symbol-diagram{overflow-x:auto}.symbol-slot{min-width:125px}.task-hint{padding:10px}.model-check{padding:12px}.diagram-downloads a{flex:1;justify-content:center}}
